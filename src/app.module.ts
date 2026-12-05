@@ -11,6 +11,7 @@ import { BooksModule } from './books/books.module';
 import { ReadingListModule } from './reading-list/reading-list.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { SpaceBookingsModule } from './space-bookings/space-bookings.module';
+import { ReviewsModule } from './reviews/reviews.module';
 
 
 @Module({
@@ -26,6 +27,7 @@ import { SpaceBookingsModule } from './space-bookings/space-bookings.module';
     ReadingListModule,
     BorrowRequestsModule,
     SpaceBookingsModule,
+    ReviewsModule,
   ],
 
   controllers: [AppController],
