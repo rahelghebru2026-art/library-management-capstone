@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum Role {
+  PATRON
+  LIBRARIAN
+}
+
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+  OVERDUE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+// ==========================================
+// USER MODEL
+// ==========================================
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(PATRON)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  readingList   ReadingList[]
+  borrowRequests BorrowRequest[]
+  bookings      Booking[]
+  reviews       Review[]
+}
+
+// ==========================================
+// GENRE MODEL
+// ==========================================
+
+model Genre {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  books Book[]
+}
+
+// ==========================================
+// BOOK MODEL
+// ==========================================
+
+model Book {
+  id             String   @id @default(uuid())
+  title          String
+  author         String
+  isbn           String?  @unique
+  publishedYear  Int?
+  totalCopies    Int      @default(1)
+  availableCopies Int     @default(1)
+  description    String?
+  coverImage     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  genreId String
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Restrict)
+
+  readingList    ReadingList[]
+  borrowRequests BorrowRequest[]
+  reviews        Review[]
+
+  @@index([title])
+  @@index([author])
+  @@index([genreId])
+}
+
+// ==========================================
+// READING LIST MODEL
+// ==========================================
+
+model ReadingList {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  userId String
+  bookId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([userId])
+}
+
+// ==========================================
+// BORROW REQUEST MODEL
+// ==========================================
+
+model BorrowRequest {
+  id          String       @id @default(uuid())
+  requestDate DateTime     @default(now())
+  dueDate     DateTime?
+  returnDate  DateTime?
+  status      BorrowStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  userId String
+  bookId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+// ==========================================
+// LIBRARY SPACE MODEL
+// ==========================================
+
+model LibrarySpace {
+  id          String   @id @default(uuid())
+  name        String
+  capacity    Int
+  location    String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+// ==========================================
+// BOOKING MODEL
+// ==========================================
+
+model Booking {
+  id        String        @id @default(uuid())
+  startTime DateTime
+  endTime   DateTime
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  userId  String
+  spaceId String
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  space LibrarySpace @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([spaceId])
+  @@index([startTime, endTime])
+  @@index([status])
+}
+
+// ==========================================
+// REVIEW MODEL
+// ==========================================
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  bookId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([bookId])
+}
