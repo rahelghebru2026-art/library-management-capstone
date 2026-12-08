@@ -1,101 +1,268 @@
 # Library Management System
 
-A full-stack library management application that helps readers discover books, manage reading lists, request books, reserve library spaces, and review books. Librarians can manage the catalog, borrowing requests, and space bookings.
+A full-stack web application designed to simplify library operations and improve access to library resources. The system provides book catalog management, user authentication, reading lists, borrowing requests, study-space reservations, and book reviews.
 
 ## 1. Project Overview
 
-This project was developed as a full-stack software engineering capstone project.
+The Library Management System is a web-based platform that helps libraries organize their resources and manage interactions with readers.
 
-It provides a platform for managing library activities through a REST API and a React-based user interface.
+Users can explore available books, search the catalog, maintain personal reading lists, request books, reserve study spaces, and share reviews.
 
-### Technologies Used
+Librarians have administrative capabilities to manage books, borrowing requests, and space reservations.
 
-**Backend**
-- NestJS
-- TypeScript
-- Prisma ORM
-- PostgreSQL
-- Neon Database
-- JWT Authentication
-- bcrypt
-- class-validator
+## 2. Project Objectives
 
-**Frontend**
-- React
-- TypeScript
-- Vite
-- CSS
+- Digitize library resource management.
+- Make book discovery and access easier.
+- Simplify borrowing and returning processes.
+- Improve communication between library users and librarians.
+- Provide an organized system for managing study-space reservations.
+- Encourage reading through reviews and ratings.
 
-**Development Tools**
-- Git and GitHub
-- Visual Studio Code
-- npm
-
-## 2. Main Features
-
-### Book Catalog
-- Browse available books.
-- Search books by title or author.
-- Filter books by genre.
-- View book details and availability.
-- Librarians can create, update, and delete books.
+## 3. Main Features
 
 ### Authentication and Authorization
 - User registration and login.
-- Password hashing with bcrypt.
+- Password hashing using bcrypt.
 - JWT-based authentication.
-- Role-based access control.
-- Two roles: PATRON and LIBRARIAN.
+- Role-based access control for Patrons and Librarians.
 
-### Reading List
-- Patrons can add books to their reading lists.
+### Book Catalog
+- Browse available books.
+- Search books by title and author.
+- Filter books by genre.
+- View book information and availability.
+- Librarian book management.
+
+### Personal Reading List
+- Add books to a personal reading list.
 - View saved books.
-- Remove books from their reading lists.
+- Remove books from the list.
 
 ### Borrowing Management
-- Patrons can submit borrowing requests.
-- Patrons can view their requests.
-- Librarians can approve or reject requests.
-- Librarians can mark books as borrowed or returned.
-- Available book copies are updated during borrowing and returning.
-- Borrowing operations use database transactions.
+- Submit book borrowing requests.
+- Track borrowing request status.
+- Librarian approval and management.
+- Borrowing and returning workflow.
+- Automatic availability updates.
 
-### Library Space Booking
-- View available library spaces.
-- Patrons can request space bookings.
-- Patrons can cancel their own bookings.
-- Librarians can confirm or cancel bookings.
-- The system checks booking time conflicts to prevent overlapping reservations.
+### Study-Space Booking
+- Submit study-space reservations.
+- Prevent overlapping bookings.
+- Allow users to cancel their reservations.
+- Allow librarians to manage bookings.
 
-### Advanced Feature: Book Reviews and Ratings
-- Authenticated users can submit book reviews.
-- Users can rate books from 1 to 5 stars.
-- Users can view reviews and average ratings.
-- Users can update and delete their own reviews.
-- Duplicate reviews for the same book by the same user are prevented.
+### Book Reviews and Ratings
+- Submit ratings from 1 to 5.
+- Write book comments and reviews.
+- View average ratings.
+- Manage personal reviews.
+- Prevent duplicate reviews by the same user for a book.
 
-## 3. Project Structure
+### Administrative Dashboard
+- Manage borrowing requests.
+- Manage study-space reservations.
+- Perform librarian operations.
 
-```text
-library-management-capstone/
-└── api/
-    ├── src/
-    │   ├── auth/
-    │   ├── books/
-    │   ├── genres/
-    │   ├── reading-list/
-    │   ├── borrow-requests/
-    │   ├── spaces/
-    │   ├── bookings/
-    │   ├── reviews/
-    │   └── prisma/
-    ├── prisma/
-    │   └── schema.prisma
-    ├── test/
-    ├── frontend/
-    │   ├── src/
-    │   ├── public/
-    │   └── package.json
-    ├── .env.example
-    ├── package.json
-    └── README.md
+## 4. Technology Stack
+
+### Frontend
+- React
+- TypeScript
+- Vite
+
+### Backend
+- Node.js
+- NestJS
+- TypeScript
+- Prisma ORM
+
+### Database
+- PostgreSQL
+- Neon Database
+
+### Authentication and Security
+- JSON Web Tokens (JWT)
+- bcrypt password hashing
+- Role-based authorization
+
+### Deployment
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- Neon – Hosted PostgreSQL database
+
+## 5. Project Architecture
+
+The application follows a frontend-backend architecture.
+
+- The React frontend provides the user interface.
+- The NestJS backend handles business logic and API requests.
+- Prisma ORM manages communication with PostgreSQL.
+- JWT authentication protects restricted endpoints.
+- The Neon database stores application data.
+
+## 6. Database Design
+
+The database supports the main application entities, including:
+
+- Users
+- Books
+- Genres
+- Reading Lists
+- Borrowing Records
+- Space Bookings
+- Reviews
+
+The system uses relationships between entities to maintain data consistency.
+
+## 7. Sustainable Development Goals (SDG) Alignment
+
+### SDG 4: Quality Education
+
+The project supports access to educational resources by providing a digital platform for discovering books, maintaining reading lists, requesting books, and organizing library resources.
+
+### SDG 10: Reduced Inequalities
+
+The platform aims to make library services more accessible and organized through digital book discovery, borrowing requests, and study-space reservations.
+
+### Expected Impact
+
+The project demonstrates how software engineering can contribute to better educational resource management and more accessible library services.
+
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- PostgreSQL database
+- Git
+
+### Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd api
+npm install
+```
+
+Create your `.env` file using `.env.example` as a reference.
+
+Configure your database connection and JWT secret in the local environment file.
+
+Generate the Prisma client:
+
+```bash
+npx prisma generate
+```
+
+Run database migrations:
+
+```bash
+npx prisma migrate dev
+```
+
+Start the backend:
+
+```bash
+npm run start:dev
+```
+
+### Frontend Setup
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file containing:
+
+```env
+VITE_API_URL=http://localhost:3001
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+## 9. Testing
+
+The project includes unit tests and end-to-end tests.
+
+Run unit tests:
+
+```bash
+npm test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+Test results should be evaluated separately for each test suite.
+
+## 10. Live Deployment
+
+**Frontend:** https://library-management-capstone.vercel.app
+
+**Backend:** https://library-management-capstone.onrender.com
+
+**Source Code:** https://github.com/rahelghebru2026-art/library-management-capstone
+
+## 11. Future Improvements
+
+Potential improvements include:
+
+- Email notifications for borrowing and booking activities.
+- Improved book recommendation functionality.
+- Enhanced dashboard analytics.
+- Additional search and filtering capabilities.
+- Improved mobile responsiveness.
+- Additional automated unit and integration tests.
+
+## 12. Project Contribution
+
+This project was developed individually as part of a Full-Stack Software Engineering learning program.
+
+The implementation includes frontend development, backend API development, database design, authentication, authorization, testing, and deployment.
+
+---
+
+**Project:** Library Management System  
+**Development Type:** Full-Stack Web Application  
+**Status:** Deployed; testing and improvements ongoing.
+
+## 13. Application Screenshots
+
+### Homepage and Book Catalog
+![Homepage](screenshots/homepage.png)
+
+### Authentication
+![Authentication](screenshots/authentication.png)
+
+### Reading List
+![Reading List](screenshots/reading-list.png)
+
+### Borrowing Management
+![Borrowing](screenshots/borrowing.png)
+
+### Administrative Dashboard
+![Admin Dashboard](screenshots/admin-dashboard1.png)
+![Admin Dashboard](screenshots/admin-dashboard2.png)
+
+### Book Catalog
+![Book Catalog](screenshots/book-catalog.png)
+
+### Study-Space Booking
+![Study space](screenshots/study-space_booking.png)
+
+### Book Reviews and Rating
+![Book Reviews and Rating](screenshots/book-reviews&rating1.png)
+![Book Reviews and Rating](screenshots/book-reviews&rating2.png)
