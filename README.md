@@ -143,7 +143,6 @@ The project demonstrates how software engineering can contribute to better educa
 Navigate to the backend directory:
 
 ```bash
-cd api
 npm install
 ```
 

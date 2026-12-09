@@ -4,7 +4,7 @@
 
 This Library Management System was developed individually as a full-stack software engineering capstone project.
 
-All implementation, development, testing, and documentation activities were completed by the individual project author.
+All implementation, development, quality assurance, and documentation activities were carried out by the individual project author.
 
 ## Areas of Contribution
 
