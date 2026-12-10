@@ -22,12 +22,14 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 ## 3. Main Features
 
 ### Authentication and Authorization
+
 - User registration and login.
 - Password hashing using bcrypt.
 - JWT-based authentication.
 - Role-based access control for Patrons and Librarians.
 
 ### Book Catalog
+
 - Browse available books.
 - Search books by title and author.
 - Filter books by genre.
@@ -35,11 +37,13 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 - Librarian book management.
 
 ### Personal Reading List
+
 - Add books to a personal reading list.
 - View saved books.
 - Remove books from the list.
 
 ### Borrowing Management
+
 - Submit book borrowing requests.
 - Track borrowing request status.
 - Librarian approval and management.
@@ -47,12 +51,14 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 - Automatic book availability updates.
 
 ### Study-Space Booking
+
 - Submit study-space reservations.
 - Prevent overlapping bookings.
 - Allow users to cancel their reservations.
 - Allow librarians to manage bookings.
 
 ### Book Reviews and Ratings
+
 - Submit ratings from 1 to 5.
 - Write book comments and reviews.
 - View average ratings.
@@ -60,6 +66,7 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 - Prevent duplicate reviews by the same user for a book.
 
 ### Administrative Dashboard
+
 - Manage borrowing requests.
 - Manage study-space reservations.
 - Perform librarian operations.
@@ -67,26 +74,31 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 ## 4. Technology Stack
 
 ### Frontend
+
 - React
 - TypeScript
 - Vite
 
 ### Backend
+
 - Node.js
 - NestJS
 - TypeScript
 - Prisma ORM
 
 ### Database
+
 - PostgreSQL
 - Neon Database
 
 ### Authentication and Security
+
 - JSON Web Tokens (JWT)
 - bcrypt password hashing
 - Role-based authorization
 
 ### Deployment
+
 - Vercel – Frontend hosting
 - Render – Backend hosting
 - Neon – Hosted PostgreSQL database
@@ -153,7 +165,7 @@ The repository root contains the backend application and the `frontend` director
 
 ### Backend Setup
 
-From the repository root:
+From the repository root, install the backend dependencies:
 
 ```bash
 npm install
@@ -168,8 +180,6 @@ The backend requires the following environment variables:
 - `PORT`: Port on which the backend server runs (default: 3001).
 
 Use your own database credentials and a secure JWT secret in your local `.env` file. Never commit your actual `.env` file to GitHub.
-
-Configure the required environment variables, including your database connection string and JWT secret.
 
 Generate the Prisma client:
 
@@ -229,6 +239,7 @@ npm test
 ```
 
 **Verified results:**
+
 - 14 test suites passed.
 - 102 tests passed.
 - 0 failed tests.
@@ -242,24 +253,36 @@ npm run test:e2e
 ```
 
 **Verified results:**
+
 - 1 test suite passed.
 - 3 tests passed.
 - 0 failed tests.
 
 The E2E tests verify:
+
 - Application root endpoint.
 - Book catalog endpoint.
 - Genres endpoint.
 
-### Production Build
+### Backend Production Build
 
-Run:
+From the repository root, run:
 
 ```bash
 npm run build
 ```
 
 **Verified result:** Backend production build completed successfully.
+
+### Frontend Production Build
+
+From the frontend directory, run:
+
+```bash
+npm run build
+```
+
+**Verified result:** Frontend production build completed successfully.
 
 ## 10. Live Deployment
 
@@ -346,4 +369,4 @@ A detailed Individual Contribution Log is included in the project submission doc
 **Project:** Library Management System  
 **Development Type:** Full-Stack Web Application  
 **Development Approach:** Individual Project  
-**Status:** Deployed; backend build and automated tests successfully verified.
+**Status:** Deployed; backend and frontend production builds and automated tests successfully verified.
