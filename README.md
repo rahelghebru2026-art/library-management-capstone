@@ -1,6 +1,6 @@
 # Library Management System
 
-A full-stack web application designed to simplify library operations and improve access to library resources. The system provides book catalog management, user authentication, reading lists, borrowing requests, study-space reservations, and book reviews.
+A full-stack web application designed to simplify library operations and improve access to library resources. The system provides book catalog management, user authentication, personal reading lists, borrowing requests, study-space reservations, and book reviews.
 
 ## 1. Project Overview
 
@@ -8,7 +8,7 @@ The Library Management System is a web-based platform that helps libraries organ
 
 Users can explore available books, search the catalog, maintain personal reading lists, request books, reserve study spaces, and share reviews.
 
-Librarians have administrative capabilities to manage books, borrowing requests, and space reservations.
+Librarians have administrative capabilities to manage books, borrowing requests, and study-space reservations.
 
 ## 2. Project Objectives
 
@@ -44,7 +44,7 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 - Track borrowing request status.
 - Librarian approval and management.
 - Borrowing and returning workflow.
-- Automatic availability updates.
+- Automatic book availability updates.
 
 ### Study-Space Booking
 - Submit study-space reservations.
@@ -95,11 +95,11 @@ Librarians have administrative capabilities to manage books, borrowing requests,
 
 The application follows a frontend-backend architecture.
 
-- The React frontend provides the user interface.
-- The NestJS backend handles business logic and API requests.
-- Prisma ORM manages communication with PostgreSQL.
-- JWT authentication protects restricted endpoints.
-- The Neon database stores application data.
+- **Frontend:** React provides the user interface and communicates with the backend through HTTP API requests.
+- **Backend:** NestJS handles API requests, authentication, authorization, and application business logic.
+- **ORM:** Prisma manages database queries and interactions.
+- **Database:** PostgreSQL, hosted on Neon, stores application data.
+- **Security:** JWT authentication and role-based authorization protect restricted operations.
 
 ## 6. Database Design
 
@@ -113,21 +113,25 @@ The database supports the main application entities, including:
 - Space Bookings
 - Reviews
 
-The system uses relationships between entities to maintain data consistency.
+Relationships between entities help maintain data consistency and support the application's core workflows.
 
 ## 7. Sustainable Development Goals (SDG) Alignment
 
 ### SDG 4: Quality Education
 
-The project supports access to educational resources by providing a digital platform for discovering books, maintaining reading lists, requesting books, and organizing library resources.
+The Library Management System contributes to SDG 4 by supporting access to educational resources through an organized digital library platform.
+
+The application allows users to discover books, maintain personal reading lists, submit borrowing requests, and access organized study-space reservations. These functionalities can support learning, reading habits, and access to educational materials.
 
 ### SDG 10: Reduced Inequalities
 
-The platform aims to make library services more accessible and organized through digital book discovery, borrowing requests, and study-space reservations.
+The project aligns with SDG 10 by aiming to make library services easier to access and manage through a digital platform.
 
-### Expected Impact
+Features such as online book discovery, borrowing requests, and study-space reservations provide an organized way for users to interact with library services.
 
-The project demonstrates how software engineering can contribute to better educational resource management and more accessible library services.
+### Expected Contribution
+
+The project demonstrates how technology can improve the organization and accessibility of library resources. Its intended contribution is to support more convenient access to educational materials and library services.
 
 ## 8. Installation and Setup
 
@@ -135,20 +139,37 @@ The project demonstrates how software engineering can contribute to better educa
 
 - Node.js
 - npm
-- PostgreSQL database
+- PostgreSQL database or Neon Database account
 - Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/rahelghebru2026-art/library-management-capstone.git
+cd library-management-capstone
+```
+
+The repository root contains the backend application and the `frontend` directory.
 
 ### Backend Setup
 
-Navigate to the backend directory:
+From the repository root:
 
 ```bash
 npm install
 ```
 
-Create your `.env` file using `.env.example` as a reference.
+Create a `.env` file using `.env.example` as a reference.
 
-Configure your database connection and JWT secret in the local environment file.
+The backend requires the following environment variables:
+
+- `DATABASE_URL`: PostgreSQL database connection string.
+- `JWT_SECRET`: Secret key used to sign and verify authentication tokens.
+- `PORT`: Port on which the backend server runs (default: 3001).
+
+Use your own database credentials and a secure JWT secret in your local `.env` file. Never commit your actual `.env` file to GitHub.
+
+Configure the required environment variables, including your database connection string and JWT secret.
 
 Generate the Prisma client:
 
@@ -162,15 +183,21 @@ Run database migrations:
 npx prisma migrate dev
 ```
 
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run start:dev
 ```
 
+The backend runs locally on:
+
+```text
+http://localhost:3001
+```
+
 ### Frontend Setup
 
-Navigate to the frontend directory:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -183,7 +210,7 @@ Create a `.env` file containing:
 VITE_API_URL=http://localhost:3001
 ```
 
-Start the frontend:
+Start the frontend development server:
 
 ```bash
 npm run dev
@@ -191,29 +218,61 @@ npm run dev
 
 ## 9. Testing
 
-The project includes unit tests and end-to-end tests.
+The project includes unit tests and end-to-end (E2E) tests.
 
-Run unit tests:
+### Unit Tests
+
+Run:
 
 ```bash
 npm test
 ```
 
-Run end-to-end tests:
+**Verified results:**
+- 14 test suites passed.
+- 102 tests passed.
+- 0 failed tests.
+
+### End-to-End Tests
+
+Run:
 
 ```bash
 npm run test:e2e
 ```
 
-Test results should be evaluated separately for each test suite.
+**Verified results:**
+- 1 test suite passed.
+- 3 tests passed.
+- 0 failed tests.
+
+The E2E tests verify:
+- Application root endpoint.
+- Book catalog endpoint.
+- Genres endpoint.
+
+### Production Build
+
+Run:
+
+```bash
+npm run build
+```
+
+**Verified result:** Backend production build completed successfully.
 
 ## 10. Live Deployment
 
-**Frontend:** https://library-management-capstone.vercel.app
+**Frontend:**  
+https://library-management-capstone.vercel.app
 
-**Backend:** https://library-management-capstone.onrender.com
+**Backend:**  
+https://library-management-capstone.onrender.com
 
-**Source Code:** https://github.com/rahelghebru2026-art/library-management-capstone
+**Source Code:**  
+https://github.com/rahelghebru2026-art/library-management-capstone
+
+**Database:** Neon PostgreSQL.
 
 ## 11. Future Improvements
 
@@ -224,44 +283,67 @@ Potential improvements include:
 - Enhanced dashboard analytics.
 - Additional search and filtering capabilities.
 - Improved mobile responsiveness.
-- Additional automated unit and integration tests.
+- Expanded automated end-to-end testing of complete user workflows.
 
 ## 12. Project Contribution
 
 This project was developed individually as part of a Full-Stack Software Engineering learning program.
 
-The implementation includes frontend development, backend API development, database design, authentication, authorization, testing, and deployment.
+My individual contributions included:
+
+- Project planning and requirements analysis.
+- Database design and PostgreSQL integration using Prisma.
+- Backend API development using NestJS and TypeScript.
+- Frontend development using React and TypeScript.
+- Authentication and role-based authorization.
+- Implementation of book management, reading lists, borrowing workflows, study-space reservations, and reviews.
+- Unit and end-to-end testing.
+- Deployment using Vercel, Render, and Neon.
+- Project documentation and version control using Git and GitHub.
+
+A detailed Individual Contribution Log is included in the project submission documentation.
+
+## 13. Application Screenshots
+
+### Homepage and Book Catalog
+
+![Homepage](screenshots/homepage.png)
+
+### Authentication
+
+![Authentication](screenshots/authentication.png)
+
+### Reading List
+
+![Reading List](screenshots/reading-list.png)
+
+### Borrowing Management
+
+![Borrowing](screenshots/borrowing.png)
+
+### Administrative Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard1.png)
+
+![Admin Dashboard](screenshots/admin-dashboard2.png)
+
+### Book Catalog
+
+![Book Catalog](screenshots/book-catalog.png)
+
+### Study-Space Booking
+
+![Study Space](screenshots/study-space_booking.png)
+
+### Book Reviews and Ratings
+
+![Book Reviews and Ratings](screenshots/book-reviews&rating1.png)
+
+![Book Reviews and Ratings](screenshots/book-reviews&rating2.png)
 
 ---
 
 **Project:** Library Management System  
 **Development Type:** Full-Stack Web Application  
-**Status:** Deployed; testing and improvements ongoing.
-
-## 13. Application Screenshots
-
-### Homepage and Book Catalog
-![Homepage](screenshots/homepage.png)
-
-### Authentication
-![Authentication](screenshots/authentication.png)
-
-### Reading List
-![Reading List](screenshots/reading-list.png)
-
-### Borrowing Management
-![Borrowing](screenshots/borrowing.png)
-
-### Administrative Dashboard
-![Admin Dashboard](screenshots/admin-dashboard1.png)
-![Admin Dashboard](screenshots/admin-dashboard2.png)
-
-### Book Catalog
-![Book Catalog](screenshots/book-catalog.png)
-
-### Study-Space Booking
-![Study space](screenshots/study-space_booking.png)
-
-### Book Reviews and Rating
-![Book Reviews and Rating](screenshots/book-reviews&rating1.png)
-![Book Reviews and Rating](screenshots/book-reviews&rating2.png)
+**Development Approach:** Individual Project  
+**Status:** Deployed; backend build and automated tests successfully verified.
